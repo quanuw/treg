@@ -29,7 +29,7 @@ async def validate_bindings(bindings: list[dict], *, org_id: int, caller_email: 
         if b.get("platform_setting"):
             raise ToolConfigError(
                 "a binding may not name a platform_setting — treg's own credentials are server-managed "
-                "(they are attached by `connections connect`, or injected by the marketplace ladder)")
+                "(they are attached by `connections connect`, or injected for catalog calls)")
         injector = b.get("injector", "env")
         if injector not in known_injectors:  # unknown injector 500s the proxy at call time — reject now
             raise ToolConfigError(f"unknown injector {injector!r}")
